@@ -1,0 +1,59 @@
+Python
+def classify_hardness(hardness_ppm):
+    """Classify water hardness based on ppm (mg/L) as CaCO3."""
+    if hardness_ppm <= 60:
+        return "Soft Water"
+    elif hardness_ppm <= 120:
+        return "Moderately Hard Water"
+    elif hardness_ppm <= 180:
+        return "Hard Water"
+    else:
+        return "Very Hard Water"
+
+
+def calculate_total_hardness():
+    print("=== Water Hardness Calculation (EDTA Method) ===")
+    s_vol = float(input("Enter volume of water sample S (in mL): "))
+    v_edta = float(input("Enter volume of EDTA consumed V (in mL): "))
+    m_edta = float(input("Enter molarity of EDTA M (in mol/L): "))
+
+    if s_vol <= 0 or v_edta < 0 or m_edta <= 0:
+        print("Error: Sample volume and molarity must be positive; EDTA volume cannot be negative.")
+        return
+
+    hardness = (v_edta * m_edta * 100000) / s_vol
+    category = classify_hardness(hardness)
+
+    print(f"\nTotal Hardness: {hardness:.2f} ppm (mg/L as CaCO3)")
+    print(f"Water Hardness Category: {category}")
+
+
+def calculate_hardness_percentages():
+    print("\n=== Temporary vs. Permanent Hardness Percentage ===")
+    choice = input("Do you want to enter temporary and permanent hardness values? (y/n): ").strip().lower()
+    if choice != "y":
+        return
+
+    temp_h = float(input("Enter temporary hardness (mg/L as CaCO3): "))
+    perm_h = float(input("Enter permanent hardness (mg/L as CaCO3): "))
+
+    if temp_h < 0 or perm_h < 0:
+        print("Error: Hardness values cannot be negative.")
+        return
+
+    total = temp_h + perm_h
+    if total == 0:
+        print("Total hardness is 0 mg/L; percentage contribution is 0% for both.")
+        return
+
+    temp_pct = (temp_h / total) * 100
+    perm_pct = (perm_h / total) * 100
+
+    print(f"Total Hardness (Temporary + Permanent): {total:.2f} mg/L as CaCO3")
+    print(f"Temporary Hardness Contribution: {temp_pct:.2f}%")
+    print(f"Permanent Hardness Contribution: {perm_pct:.2f}%")
+
+
+if __name__ == "__main__":
+    calculate_total_hardness()
+    calculate_hardness_percentages()
