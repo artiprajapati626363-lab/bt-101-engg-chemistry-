@@ -1,0 +1,121 @@
+
+# Assignment 2: Water Softening Processes
+# Engineering Chemistry - BT-101
+
+def get_number(message):
+    while True:
+        try:
+            value = float(input(message))
+            return value
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+
+def calculate_lime_soda():
+    print("\n===== LIME-SODA CALCULATION =====")
+
+    volume = get_number("Enter volume of water (litres): ")
+
+    if volume <= 0:
+        print("Volume must be greater than zero.")
+        return
+
+    print("\nEnter hardness values in mg/L as CaCO3:")
+
+    ca_temp = get_number("Calcium temporary hardness: ")
+    mg_temp = get_number("Magnesium temporary hardness: ")
+    ca_perm = get_number("Calcium permanent hardness: ")
+    mg_perm = get_number("Magnesium permanent hardness: ")
+
+    values = [ca_temp, mg_temp, ca_perm, mg_perm]
+
+    if any(value < 0 for value in values):
+        print("Hardness values cannot be negative.")
+        return
+
+    # Lime requirement as Ca(OH)2
+    lime = 0.74 * (ca_temp + 2 * mg_temp + mg_perm)
+
+    # Soda requirement as Na2CO3
+    soda = 1.06 * (ca_perm + mg_perm)
+
+    total_lime = lime * volume / 1000
+    total_soda = soda * volume / 1000
+
+    print("\n========== RESULTS ==========")
+    print(f"Lime required per litre: {lime:.2f} mg/L")
+    print(f"Soda required per litre: {soda:.2f} mg/L")
+    print(f"Total lime required: {total_lime:.2f} grams")
+    print(f"Total soda required: {total_soda:.2f} grams")
+    print(f"Total chemicals required: {total_lime + total_soda:.2f} grams")
+
+
+def lime_soda_process():
+    print("\n===== LIME-SODA PROCESS =====")
+    print("Working Principle:")
+    print("Lime and soda are added to hard water.")
+    print("They convert calcium and magnesium salts into")
+    print("insoluble precipitates which are removed by filtration.")
+
+    print("\nAdvantages:")
+    print("1. Economical for large quantities of water.")
+    print("2. Removes temporary and permanent hardness.")
+    print("3. Reduces some dissolved impurities.")
+
+
+def zeolite_process():
+    print("\n===== ZEOLITE PROCESS =====")
+    print("Working Principle:")
+    print("Hard water passes through sodium zeolite.")
+    print("Calcium and magnesium ions are exchanged")
+    print("with sodium ions.")
+
+    print("\nAdvantages:")
+    print("1. Simple and easy process.")
+    print("2. Requires less space.")
+    print("3. Zeolite can be regenerated using salt solution.")
+
+
+def ion_exchange_process():
+    print("\n===== ION EXCHANGE PROCESS =====")
+    print("Working Principle:")
+    print("Water passes through cation and anion exchange resins.")
+    print("These resins remove dissolved ions and produce")
+    print("demineralized water.")
+
+    print("\nAdvantages:")
+    print("1. Produces highly pure water.")
+    print("2. Removes almost all dissolved ions.")
+    print("3. Suitable for high-pressure boilers.")
+
+
+def main():
+    while True:
+        print("\n===================================")
+        print("   BOILER WATER SOFTENING SYSTEM")
+        print("===================================")
+        print("1. Calculate Lime-Soda Requirement")
+        print("2. Lime-Soda Process")
+        print("3. Zeolite Process")
+        print("4. Ion Exchange Process")
+        print("5. Exit")
+
+        choice = input("Enter your choice (1-5): ")
+
+        if choice == "1":
+            calculate_lime_soda()
+        elif choice == "2":
+            lime_soda_process()
+        elif choice == "3":
+            zeolite_process()
+        elif choice == "4":
+            ion_exchange_process()
+        elif choice == "5":
+            print("Program closed.")
+            break
+        else:
+            print("Invalid choice! Enter 1 to 5.")
+
+
+if __name__ == "__main__":
+    main()
