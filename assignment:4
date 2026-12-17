@@ -1,0 +1,115 @@
+
+polymers = {
+    "PVC": {
+        "type": "Thermoplastic",
+        "monomer": "Vinyl Chloride",
+        "properties": "Strong, durable and chemical resistant",
+        "applications": "Pipes, cables and flooring"
+    },
+    "PMMA": {
+        "type": "Thermoplastic",
+        "monomer": "Methyl Methacrylate",
+        "properties": "Transparent, lightweight and weather resistant",
+        "applications": "Lenses, windows and sign boards"
+    },
+    "Teflon": {
+        "type": "Thermoplastic",
+        "monomer": "Tetrafluoroethylene",
+        "properties": "Non-stick, heat resistant and chemically inert",
+        "applications": "Non-stick cookware and electrical insulation"
+    },
+    "Nylon-6": {
+        "type": "Thermoplastic",
+        "monomer": "Caprolactam",
+        "properties": "Strong, tough and wear resistant",
+        "applications": "Textiles, gears and ropes"
+    },
+    "Nylon-6,6": {
+        "type": "Thermoplastic",
+        "monomer": "Hexamethylene diamine and Adipic acid",
+        "properties": "High strength and abrasion resistant",
+        "applications": "Tyre cords, fabrics and machine parts"
+    },
+    "Polyester": {
+        "type": "Thermoplastic (PET)",
+        "monomer": "Ethylene glycol and Terephthalic acid",
+        "properties": "Strong, lightweight and wrinkle resistant",
+        "applications": "Textile fibres, bottles and films"
+    },
+    "Phenol-formaldehyde resin": {
+        "type": "Thermosetting",
+        "monomer": "Phenol and Formaldehyde",
+        "properties": "Hard, heat resistant and good electrical insulator",
+        "applications": "Electrical switches, handles and laminates"
+    },
+    "Urea-formaldehyde resin": {
+        "type": "Thermosetting",
+        "monomer": "Urea and Formaldehyde",
+        "properties": "Hard, rigid and good adhesive properties",
+        "applications": "Plywood, adhesives and electrical fittings"
+    },
+    "Buna-N": {
+        "type": "Elastomer",
+        "monomer": "1,3-Butadiene and Acrylonitrile",
+        "properties": "Oil resistant, flexible and durable",
+        "applications": "Oil seals, hoses and gaskets"
+    },
+    "Buna-S": {
+        "type": "Elastomer",
+        "monomer": "1,3-Butadiene and Styrene",
+        "properties": "Tough, elastic and abrasion resistant",
+        "applications": "Tyres, footwear and conveyor belts"
+    }
+}
+
+biodegradable = {
+    "PLA": "Lactic acid",
+    "PHB": "3-Hydroxybutyric acid",
+    "PGA": "Glycolic acid",
+    "PCL": "Caprolactone"
+}
+
+while True:
+    print("\n===== POLYMER IDENTIFICATION SYSTEM =====")
+    print("1. Identify a Polymer")
+    print("2. Identify Biodegradable Polymer")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        name = input("Enter polymer name: ").strip().lower()
+
+        found = False
+
+        for polymer, details in polymers.items():
+            if name == polymer.lower():
+                print("\nPolymer Name:", polymer)
+                print("Classification:", details["type"])
+                print("Monomer(s):", details["monomer"])
+                print("Properties:", details["properties"])
+                print("Engineering Applications:",
+                      details["applications"])
+                found = True
+                break
+
+        if not found:
+            print("Polymer not found!")
+
+    elif choice == "2":
+        name = input("Enter polymer name: ").strip().upper()
+
+        if name in biodegradable:
+            print("\nPolymer Name:", name)
+            print("Classification: Biodegradable Polymer")
+            print("Monomer:", biodegradable[name])
+            print("It can be broken down by microorganisms.")
+        else:
+            print("Biodegradable polymer not found!")
+
+    elif choice == "3":
+        print("Thank you for using the program!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
