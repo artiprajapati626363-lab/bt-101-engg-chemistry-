@@ -1,0 +1,36 @@
+
+# Assignment 1: Water Analysis and Hardness Calculation
+# Engineering Chemistry - BT-101
+
+sample = float(input("Enter water sample volume (mL): "))
+edta = float(input("Enter EDTA volume (mL): "))
+molarity = float(input("Enter EDTA molarity: "))
+
+if sample <= 0 or edta < 0 or molarity <= 0:
+    print("Invalid input! Please enter valid values.")
+else:
+    hardness = (edta * molarity * 100000) / sample
+
+    print("\nTotal Hardness:", round(hardness, 2), "mg/L as CaCO3")
+
+    if hardness <= 60:
+        print("Category: Soft Water")
+    elif hardness <= 120:
+        print("Category: Moderately Hard Water")
+    elif hardness <= 180:
+        print("Category: Hard Water")
+    else:
+        print("Category: Very Hard Water")
+
+    temporary = float(input("\nEnter Temporary Hardness: "))
+    permanent = float(input("Enter Permanent Hardness: "))
+
+    total = temporary + permanent
+
+    if temporary < 0 or permanent < 0 or total == 0:
+        print("Invalid hardness values!")
+    else:
+        print("Temporary Hardness:",
+              round(temporary / total * 100, 2), "%")
+        print("Permanent Hardness:",
+              round(permanent / total * 100, 2), "%")
