@@ -1,0 +1,36 @@
+
+# Assignment 6: Wavelength to Frequency Conversion
+# Engineering Chemistry - BT-101
+
+SPEED_OF_LIGHT = 2.998e8  # Speed of light in m/s
+
+def wavelength_conversion():
+    print("\n=== IR SPECTROSCOPY CALCULATOR ===")
+
+    try:
+        wavelength_um = float(input("Enter wavelength in micrometres (um): "))
+
+        if wavelength_um <= 0:
+            print("Error: Wavelength must be greater than zero.")
+            return
+
+        # Convert micrometres into metres
+        wavelength_m = wavelength_um * 1e-6
+
+        # Calculate frequency in Hz
+        frequency = SPEED_OF_LIGHT / wavelength_m
+
+        # Calculate wavenumber in cm^-1
+        wavenumber = 1e4 / wavelength_um
+
+        print("\n--- Calculation Results ---")
+        print(f"Wavelength: {wavelength_um} um")
+        print(f"Frequency: {frequency:.4e} Hz")
+        print(f"Wavenumber: {wavenumber:.2f} cm^-1")
+
+    except ValueError:
+        print("Error: Please enter a valid numerical value.")
+
+
+if __name__ == "__main__":
+    wavelength_conversion()
