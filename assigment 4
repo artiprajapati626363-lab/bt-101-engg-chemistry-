@@ -1,0 +1,82 @@
+
+# Assignment 4: Polymer Classification and Identification
+# Engineering Chemistry - BT-101
+
+polymers = {
+    "pvc": ("Thermoplastic", "Vinyl Chloride",
+            "Strong, durable and chemical resistant",
+            "Pipes, cables and insulation"),
+
+    "pmma": ("Thermoplastic", "Methyl Methacrylate",
+             "Transparent, lightweight and weather resistant",
+             "Lenses, windows and screens"),
+
+    "teflon": ("Thermoplastic", "Tetrafluoroethylene",
+               "Non-stick, heat resistant and chemically inert",
+               "Cookware, seals and electrical insulation"),
+
+    "nylon-6": ("Thermoplastic", "Caprolactam",
+                "Strong, tough and abrasion resistant",
+                "Textiles, ropes and gears"),
+
+    "nylon-6,6": ("Thermoplastic", "Hexamethylenediamine and Adipic Acid",
+                  "High strength and heat resistant",
+                  "Tyres, fabrics and machine parts"),
+
+    "polyester": ("Thermoplastic (PET)", "Ethylene Glycol and Terephthalic Acid",
+                  "Strong, lightweight and wrinkle resistant",
+                  "Clothing, bottles and packaging"),
+
+    "phenol-formaldehyde resin": ("Thermosetting",
+                                  "Phenol and Formaldehyde",
+                                  "Hard, rigid and heat resistant",
+                                  "Electrical switches and handles"),
+
+    "urea-formaldehyde resin": ("Thermosetting",
+                                "Urea and Formaldehyde",
+                                "Hard, rigid and good electrical insulator",
+                                "Adhesives and electrical fittings"),
+
+    "buna-n": ("Elastomer", "1,3-Butadiene and Acrylonitrile",
+               "Oil resistant and flexible",
+               "Oil seals, hoses and gaskets"),
+
+    "buna-s": ("Elastomer", "1,3-Butadiene and Styrene",
+               "Tough, elastic and abrasion resistant",
+               "Tyres, footwear and conveyor belts"),
+
+    "pla": ("Biodegradable Polymer", "Lactic Acid",
+            "Biodegradable and compostable under suitable conditions",
+            "Packaging and disposable products"),
+
+    "phb": ("Biodegradable Polymer", "3-Hydroxybutyric Acid",
+            "Biodegradable and biocompatible",
+            "Medical products and packaging"),
+
+    "starch": ("Biodegradable Polymer", "Glucose units",
+               "Renewable and biodegradable",
+               "Packaging and disposable materials")
+}
+
+print("=== POLYMER IDENTIFICATION SYSTEM ===")
+print("\nAvailable Polymers:")
+for name in polymers:
+    print("-", name.upper())
+
+choice = input("\nEnter polymer name: ").strip().lower()
+
+if choice in polymers:
+    p = polymers[choice]
+
+    print("\nPolymer:", choice.upper())
+    print("Type:", p[0])
+    print("Monomer(s):", p[1])
+    print("Properties:", p[2])
+    print("Applications:", p[3])
+
+    if p[0] == "Biodegradable Polymer":
+        print("Biodegradable: Yes")
+    else:
+        print("Biodegradable: Not generally biodegradable")
+else:
+    print("Polymer not found! Please enter a valid name.")
