@@ -1,0 +1,47 @@
+
+# Assignment 3: Lubricant Property Calculator
+# Engineering Chemistry - BT-101
+
+def lubricant(name):
+    print("\nEnter details for", name)
+
+    v40 = float(input("Viscosity at 40°C: "))
+    v100 = float(input("Viscosity at 100°C: "))
+    flash = float(input("Flash Point: "))
+    fire = float(input("Fire Point: "))
+    cloud = float(input("Cloud Point: "))
+    pour = float(input("Pour Point: "))
+
+    if v40 <= 0 or v100 <= 70:
+        print("VI calculation requires reference table for this viscosity.")
+        return None
+
+    L = 0.8353*v100**2 + 14.67*v100 - 216
+    H = 0.1684*v100**2 + 11.85*v100 - 97
+
+    if v40 >= H:
+        vi = ((L-v40)/(L-H))*100
+    else:
+        n = (math.log10(H)-math.log10(v40))/math.log10(v100)
+        vi = ((10**n-1)/0.00715)+100
+
+    print("\nViscosity Ratio:", round(v40/v100, 2))
+    print("Viscosity Index:", round(vi))
+    print("Fire Point higher than Flash Point:", fire > flash)
+    print("Cloud Point:", cloud, "°C")
+    print("Pour Point:", pour, "°C")
+
+    return vi
+
+import math
+
+a = lubricant("Oil A")
+b = lubricant("Oil B")
+
+if a is not None and b is not None:
+    if a > b:
+        print("\nOil A has higher Viscosity Index.")
+    elif b > a:
+        print("\nOil B has higher Viscosity Index.")
+    else:
+        print("\nBoth oils have equal Viscosity Index.")
