@@ -1,0 +1,51 @@
+
+# Assignment 2: Boiler Water Treatment and Softening
+# Engineering Chemistry - BT-101
+
+print("=== LIME-SODA PROCESS CALCULATOR ===")
+
+try:
+    volume = float(input("Enter water volume (Litres): "))
+    calcium = float(input("Enter CaCl2 concentration (mg/L): "))
+    magnesium = float(input("Enter MgCl2 concentration (mg/L): "))
+
+    if volume <= 0 or calcium < 0 or magnesium < 0:
+        print("Invalid input!")
+    else:
+        lime = magnesium * volume * 74.09 / 95.21 / 1000
+        soda = (calcium + magnesium) * volume * 105.99 / 95.21 / 1000
+
+        print("\nLime Required:", round(lime, 3), "g")
+        print("Soda Required:", round(soda, 3), "g")
+        print("Total Chemical Required:", round(lime + soda, 3), "g")
+
+    print("\n=== WATER SOFTENING METHODS ===")
+    print("1. Lime-Soda Process")
+    print("2. Zeolite Process")
+    print("3. Ion Exchange Process")
+
+    choice = int(input("Enter your choice (1-3): "))
+
+    if choice == 1:
+        print("\nLime-Soda Process")
+        print("Principle: Lime and soda convert hardness")
+        print("into insoluble precipitates.")
+        print("Advantages: Economical and suitable for large-scale treatment.")
+
+    elif choice == 2:
+        print("\nZeolite Process")
+        print("Principle: Sodium zeolite exchanges Na+ ions")
+        print("with Ca2+ and Mg2+ ions.")
+        print("Advantages: Simple operation and easy regeneration.")
+
+    elif choice == 3:
+        print("\nIon Exchange Process")
+        print("Principle: Ion exchange resins remove")
+        print("positive and negative ions from water.")
+        print("Advantages: Produces highly pure water.")
+
+    else:
+        print("Invalid choice!")
+
+except ValueError:
+    print("Please enter valid numerical values.")
