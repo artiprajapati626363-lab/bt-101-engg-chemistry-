@@ -1,0 +1,39 @@
+
+# Wavelength to Frequency Conversion
+# Assignment No. 6
+
+# Speed of light in m/s
+c = 3 * 10**8
+
+print("====================================")
+print(" WAVELENGTH TO FREQUENCY CONVERSION")
+print("====================================")
+
+try:
+    # Input wavelength in micrometres
+    wavelength = float(input("Enter wavelength in micrometres: "))
+
+    if wavelength <= 0:
+        print("Error: Wavelength must be greater than zero.")
+
+    else:
+        # Convert micrometres into metres
+        wavelength_m = wavelength * 10**-6
+
+        # Calculate frequency in Hz
+        frequency = c / wavelength_m
+
+        # Calculate wavenumber in cm^-1
+        wavelength_cm = wavelength * 10**-4
+        wavenumber = 1 / wavelength_cm
+
+        # Display results
+        print("\n---------- RESULTS ----------")
+        print("Wavelength:", wavelength, "micrometres")
+        print("Frequency:", "{:.4e}".format(frequency), "Hz")
+        print("Wavenumber:", "{:.4f}".format(wavenumber), "cm^-1")
+
+except ValueError:
+    print("Invalid input! Please enter a numeric value.")
+
+print("\nProgram executed successfully.")
