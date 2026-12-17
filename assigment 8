@@ -1,0 +1,90 @@
+
+# Assignment 8: IR Functional Group Identification
+# Engineering Chemistry - BT-101
+
+FUNCTIONAL_GROUPS = {
+    "C=O (Carbonyl)": [(1680, 1720)],
+    "O-H (Hydroxyl)": [(3200, 3600)],
+    "C-H (Alkane)": [(2850, 3000)]
+}
+
+
+def identify_functional_group(wavenumber):
+    matches = []
+
+    for group, ranges in FUNCTIONAL_GROUPS.items():
+        for lower, upper in ranges:
+            if lower <= wavenumber <= upper:
+                matches.append(group)
+                break
+
+    return matches
+
+
+def main():
+    print("\n=== IR FUNCTIONAL GROUP IDENTIFICATION ===")
+
+    while True:
+        print("\n1. Identify a single IR peak")
+        print("2. Identify multiple IR peaks")
+        print("3. Exit")
+
+        choice = input("Enter your choice (1-3): ")
+
+        if choice == "1":
+            try:
+                peak = float(input("Enter IR peak value (cm^-1): "))
+
+                if peak <= 0:
+                    print("Error: Wavenumber must be greater than zero.")
+                    continue
+
+                groups = identify_functional_group(peak)
+
+                if groups:
+                    print("Probable Functional Group:")
+                    for group in groups:
+                        print("-", group)
+                else:
+                    print("No matching functional group found in the given data.")
+
+            except ValueError:
+                print("Error: Please enter a valid numerical value.")
+
+        elif choice == "2":
+            try:
+                count = int(input("Enter number of IR peaks: "))
+
+                if count <= 0:
+                    print("Error: Number of peaks must be greater than zero.")
+                    continue
+
+                for i in range(count):
+                    peak = float(input(f"Enter peak {i + 1} (cm^-1): "))
+
+                    if peak <= 0:
+                        print("Invalid peak. Please enter a positive value.")
+                        continue
+
+                    groups = identify_functional_group(peak)
+
+                    if groups:
+                        print(f"Peak {peak} cm^-1:")
+                        for group in groups:
+                            print("-", group)
+                    else:
+                        print(f"Peak {peak} cm^-1: No matching group found.")
+
+            except ValueError:
+                print("Error: Please enter valid numerical values.")
+
+        elif choice == "3":
+            print("Thank you for using the program.")
+            break
+
+        else:
+            print("Invalid choice. Please select 1, 2, or 3.")
+
+
+if __name__ == "__main__":
+    main()
