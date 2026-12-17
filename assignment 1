@@ -1,0 +1,89 @@
+
+# Assignment 1: Water Hardness Calculator
+# Engineering Chemistry - BT-101
+
+def classify_hardness(hardness):
+    if hardness <= 60:
+        return "Soft Water"
+    elif hardness <= 120:
+        return "Moderately Hard Water"
+    elif hardness <= 180:
+        return "Hard Water"
+    else:
+        return "Very Hard Water"
+
+
+def calculate_total_hardness():
+    print("\n=== WATER HARDNESS CALCULATOR ===")
+
+    try:
+        sample = float(input("Enter water sample volume (mL): "))
+        edta = float(input("Enter EDTA volume consumed (mL): "))
+        molarity = float(input("Enter EDTA molarity (mol/L): "))
+
+        if sample <= 0 or edta < 0 or molarity <= 0:
+            print("Error: Please enter valid positive values.")
+            return
+
+        hardness = (edta * molarity * 100000) / sample
+
+        print("\nTotal Hardness:", round(hardness, 2), "ppm")
+        print("Water Category:", classify_hardness(hardness))
+
+    except ValueError:
+        print("Error: Please enter numeric values.")
+
+
+def calculate_hardness_percentages():
+    print("\n=== HARDNESS PERCENTAGE CALCULATOR ===")
+
+    try:
+        temporary = float(input("Enter temporary hardness (mg/L): "))
+        permanent = float(input("Enter permanent hardness (mg/L): "))
+
+        if temporary < 0 or permanent < 0:
+            print("Error: Hardness cannot be negative.")
+            return
+
+        total = temporary + permanent
+
+        if total == 0:
+            print("Total hardness is zero.")
+            return
+
+        temp_percent = (temporary / total) * 100
+        perm_percent = (permanent / total) * 100
+
+        print("\nTotal Hardness:", round(total, 2), "mg/L")
+        print("Temporary Hardness:", round(temp_percent, 2), "%")
+        print("Permanent Hardness:", round(perm_percent, 2), "%")
+
+    except ValueError:
+        print("Error: Please enter numeric values.")
+
+
+def main():
+    while True:
+        print("\n===== WATER HARDNESS SYSTEM =====")
+        print("1. Calculate Total Hardness")
+        print("2. Calculate Hardness Percentages")
+        print("3. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            calculate_total_hardness()
+
+        elif choice == "2":
+            calculate_hardness_percentages()
+
+        elif choice == "3":
+            print("Program terminated successfully.")
+            break
+
+        else:
+            print("Invalid choice! Try again.")
+
+
+if __name__ == "__main__":
+    main()
