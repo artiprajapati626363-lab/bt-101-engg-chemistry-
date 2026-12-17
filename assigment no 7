@@ -1,0 +1,41 @@
+
+# Beer-Lambert Law Calculator
+# Assignment No. 7
+
+print("====================================")
+print("   BEER-LAMBERT LAW CALCULATOR")
+print("====================================")
+
+try:
+    # Taking input from user
+    absorbance = float(input("Enter absorbance (A): "))
+    molar_absorptivity = float(input("Enter molar absorptivity (Epsilon): "))
+    path_length = float(input("Enter path length (l): "))
+
+    # Checking valid values
+    if absorbance < 0:
+        print("Error: Absorbance cannot be negative.")
+
+    elif molar_absorptivity <= 0:
+        print("Error: Molar absorptivity must be greater than zero.")
+
+    elif path_length <= 0:
+        print("Error: Path length must be greater than zero.")
+
+    else:
+        # Calculating concentration
+        concentration = absorbance / (molar_absorptivity * path_length)
+
+        # Displaying result
+        print("\n---------- RESULTS ----------")
+        print("Absorbance:", absorbance)
+        print("Molar Absorptivity:", molar_absorptivity)
+        print("Path Length:", path_length)
+        print("Concentration:", "{:.6f}".format(concentration))
+
+        print("\nConcentration calculated successfully.")
+
+except ValueError:
+    print("Invalid input! Please enter numeric values.")
+
+print("\nProgram Ended.")
